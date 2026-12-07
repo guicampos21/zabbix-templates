@@ -16,6 +16,10 @@ Zabbix community repository. Each version directory must contain:
   compatibility, validation summary, and troubleshooting
 - exactly one importable YAML export named `template_<template_name>.yaml`
 
+Use an optional `files/` directory inside the version directory for collector
+scripts, helper utilities, and other files required by the template. Reference
+these files from the version README using relative links.
+
 Do not add separate changelogs, monitoring inventories, or validation reports
 to a template directory. Consolidate that information in the version README so
 the version folder remains directly suitable for upstream submission.
@@ -62,8 +66,9 @@ a versioned filename.
 ## Upstream submissions
 
 Prepare a stable copy under the matching category in a fork of
-`zabbix/community-templates`. The upstream version folder should contain only
-the YAML export and its `README.md`. Keep this repository as the source of truth
-and use the fork only to submit pull requests. All contributed files must be
-MIT-licensed and the YAML must import without errors into the declared Zabbix
-version.
+`zabbix/community-templates`. Copy the version directory with the YAML export,
+`README.md`, and `files/` if present. For example, copy the Veeam VSPC integration
+to `Applications/Backup/template_veeam_vspc/7.0/` in the fork. Keep this repository
+as the source of truth and use the fork to submit pull requests. All contributed
+files must be MIT-licensed and the YAML must import without errors into the
+declared Zabbix version. [Zabbix community template guidelines](https://www.zabbix.com/documentation/guidelines/en/thosts/community_templates)

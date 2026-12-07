@@ -50,10 +50,11 @@ template_files.each do |path|
   if yaml_siblings.length != 1
     errors << "#{path}: version directory must contain exactly one template export"
   end
-  expected_entries = ["README.md", filename].sort
-  actual_entries = Dir.children(File.dirname(path)).sort
-  unless actual_entries == expected_entries
-    errors << "#{path}: version directory must contain only README.md and #{filename}"
+  version_path = File.dirname(path)
+  expected_entries = ["README.md", filename]
+  expected_entries << "files" if File.directory?(File.join(version_path, "files"))
+  unless Dir.children(version_path).sort == expected_entries.sort
+    errors << "#{path}: version directory must contain README.md, #{filename}, and optionally a files/ directory"
   end
 
   begin
