@@ -4,7 +4,7 @@ This integration monitors VSPC companies and Cloud Connect tenants through the V
 
 | Attribute | Value |
 |---|---|
-| Template release | 1.1.0 |
+| Template release | 1.1.1 |
 | Minimum Zabbix release | 7.0 LTS |
 | VSPC compatibility | VSPC 9.2, REST API 3.6.2 |
 | Collector | Python 3.10 or later on Linux, with `zabbix_sender` |
@@ -242,7 +242,7 @@ Tenant triggers require a recent tenant snapshot. Each discovered trigger also c
 | Trigger | Severity | Opens when | Recovery or required action |
 |---|---|---|---|
 | VSPC collector has stopped reporting | High | No successful collector heartbeat within `{$VSPC.STALE}`. | Automatic after a new heartbeat. |
-| VSPC backup coverage changed | Information | The collector sends a change in job membership after establishing the baseline. | **Manual close only.** Multiple independent events can be open. |
+| VSPC backup coverage changed | Information | The collector sends a change in job membership after establishing the baseline. | **Manual close only.** Multiple independent events can be open. Operational data captures `{ITEM.VALUE1}` when the event is created. |
 | VSPC tenant snapshot delivery failures persist | Warning | At least three samples exist in 15 minutes and each of the last three recorded counts is greater than zero. | A sample with zero rejections clears the condition. Check discovery, receiver routing and the sender allowlist. |
 | Backup job failure persists | High | An enabled job has result `3`, and time since its first recorded failure reaches the grace interval. | A running retry preserves the failure timestamp. An existing problem closes when that timestamp clears, the job is disabled, or its status becomes stale and the recovery expression is met. |
 | Backup job completed with warnings | Warning | A fresh result for an enabled job is `2`. | Automatic when the result or enablement changes, or its freshness gate expires. |
@@ -350,6 +350,10 @@ ruby scripts/validate_templates.rb
 ```
 
 ## Release history
+
+### 1.1.1
+
+- Preserved the coverage event message in operational data with `{ITEM.VALUE1}`. Earlier versions displayed the latest shared TRAP value, so a newer company event could change operational data on older open problems.
 
 ### 1.1.0
 

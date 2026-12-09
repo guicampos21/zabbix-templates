@@ -17,7 +17,7 @@ and other supporting files.
 | Template | Category | Method | Minimum Zabbix | Version |
 |---|---|---|---:|---:|
 | [Seagate Exos X 4005/4006 Storage](templates/storage/template_seagate_exos_x_4005_4006/7.0/) | Storage | HTTP/JSON API | 7.0 | 1.1.2 |
-| [Veeam Service Provider Console (VSPC) and Veeam Cloud Connect (VCC)](templates/veeam/vspc/template_veeam_vspc/7.0/) | Backup | REST API / Zabbix sender | 7.0 | 1.1.0 |
+| [Veeam Service Provider Console (VSPC) and Veeam Cloud Connect (VCC)](templates/veeam/vspc/template_veeam_vspc/7.0/) | Backup | REST API / Zabbix sender | 7.0 | 1.1.1 |
 
 ## Veeam backup monitoring
 

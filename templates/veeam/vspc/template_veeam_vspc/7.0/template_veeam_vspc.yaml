@@ -23,7 +23,7 @@ zabbix_export:
     - name: Templates/Backup
     vendor:
       name: Community
-      version: 1.1.0
+      version: 1.1.1
     macros:
     - macro: '{$VSPC.SENDER.HOSTS}'
       value: 127.0.0.1
@@ -84,6 +84,7 @@ zabbix_export:
         - tag: component
           value: coverage-change
         event_name: 'VSPC coverage: {ITEM.VALUE1}'
+        opdata: '{ITEM.VALUE1}'
         recovery_mode: NONE
         type: MULTIPLE
         manual_close: 'YES'
@@ -266,7 +267,7 @@ zabbix_export:
     - name: Templates/Backup
     vendor:
       name: Community
-      version: 1.1.0
+      version: 1.1.1
     macros:
     - macro: '{$VSPC.SENDER.HOSTS}'
       value: 127.0.0.1
